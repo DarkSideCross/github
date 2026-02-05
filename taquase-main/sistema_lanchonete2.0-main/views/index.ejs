@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pedidos - Lanchonete</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<h2>Controle de Pedidos</h2>
+
+<table id="tabela">
+    <thead>
+        <tr>
+            <th>Pedido</th>
+            <th>Valor</th>
+            <th>Motoboy</th>
+            <th>Status</th>
+            <th>Taxa</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for (let i = 0; i < ordersDelivery.length; i++) { %>
+            <% const orderDelivery = ordersDelivery[i] %>
+            <% const idDelivery = orderDelivery?.id || '' %>
+            <% const totalDelivery = orderDelivery?.total.toFixed(2) || '' %>
+            <% const status = orderDelivery?.status || '' %>
+            <% const fee = orderDelivery?.fee || '' %>
+            <% const is_ifood = orderDelivery?.is_ifood %>
+            <% const motoboy = orderDelivery?.motoboy %>
+            <tr class="lines">
+                <td class="id-delivery <%= is_ifood ? 'ifood' : '' %>"><%= idDelivery %></td>
+                <td class="total-delivery"><%= totalDelivery %></td>
+                <td class="motoboys-td"><%= motoboy || '' %></td>
+                <td class="status"><%= status %></td>
+                <td class="fee"><%= fee %></td>
+            </tr>
+        <% } %>
+    </tbody>
+</table> 
+
+<table id="tabela-retirada">
+    <thead>
+        <th>Pedido</th>
+        <th>Valor</th>
+    </thead>
+    <tbody>
+        <% for (let i = 0; i < ordersWithdrawLength + 8; i++) { %>
+            <tr>
+                <td class="id-withdraw"><input type="text"></td>
+                <td class="total-withdraw"><input type="text"></td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<span id="errors"></span>
+
+<table id="tabela-resultados">
+    <thead>
+        <tr>
+            <th>TOTAL</th>
+            <th>ENTREGA</th>
+            <th>RETIRADA</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="total"></td>
+            <td class="delivery"></td>
+            <td class="withdraw"></td>
+        </tr>
+    </tbody>
+</table>
+<button id="calcular-resultado">Calcular Resultado</button>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>
